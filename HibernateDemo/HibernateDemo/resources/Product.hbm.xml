@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<hibernate-mapping>
+    <class name="com.training.hibernate.entity.Product" table="product">
+        <id name="prodId" column="prodId">
+            <generator class="identity"/>
+        </id>
+        <property name="prodName"/>
+        <property name="prodDesc"/>
+        <property name="price"/>
+        <set name="orders" inverse="true" cascade="all">
+            <key column="prodId"/>
+            <one-to-many class="com.training.hibernate.entity.Order"/>
+        </set>
+    </class>
+    </hibernate-mapping>
